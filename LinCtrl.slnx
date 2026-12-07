@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sudzekai.LinCtrl.Core/Sudzekai.LinCtrl.Core.csproj" Id="69cc9af5-1d31-46f7-9fbe-c8b5e734e4dd" />
+  <Project Path="Sudzekai.LinCtrl.Hosting/Sudzekai.LinCtrl.Hosting.csproj" Id="ad2e3e71-8502-4850-955c-4851ad45e4dc" />
+</Solution>
