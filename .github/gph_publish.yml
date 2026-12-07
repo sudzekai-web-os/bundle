@@ -1,6 +1,9 @@
 name: ghp_publish
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
