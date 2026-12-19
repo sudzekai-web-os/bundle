@@ -10,6 +10,6 @@ namespace Sudzekai.LinCtrl.Ws.Abstractions
 
         Task<IWebSocketMessage> Receive(IWebSocketMessage message);
 
-        Task Send()
+        Task Send();
     }
 }

@@ -21,8 +21,21 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Build
+        run: >
+          dotnet build LinCtrl.slnx
+          -c Release
+          -p:GeneratePackageOnBuild=false
+          --version-suffix "dev.${{ github.run_number }}"
+
       - name: Pack
-        run: dotnet pack LinCtrl.slnx -c Release -o ./artifacts --version-suffix "dev.${{ github.run_number }}" -p:RepositoryUrl="https://github.com/${{ github.repository }}"
+        run: >
+          dotnet pack LinCtrl.slnx
+          -c Release
+          --no-build
+          -o ./artifacts
+          --version-suffix "dev.${{ github.run_number }}"
+          -p:RepositoryUrl="https://github.com/${{ github.repository }}"
 
       - name: Publish
         env:

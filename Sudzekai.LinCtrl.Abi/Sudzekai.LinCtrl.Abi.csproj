@@ -15,7 +15,7 @@
 		<Description>ABI types for the LinCtrl infrastructure.</Description>
 
 		<IsPackable>true</IsPackable>
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		
 
 		<Authors>Sudzekai</Authors>
 
