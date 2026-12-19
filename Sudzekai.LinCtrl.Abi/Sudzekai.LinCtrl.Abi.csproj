@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    	<PropertyGroup>
+	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
@@ -15,7 +15,7 @@
 		<Description>ABI types for the LinCtrl infrastructure.</Description>
 
 		<IsPackable>true</IsPackable>
-		
+
 
 		<Authors>Sudzekai</Authors>
 
@@ -28,6 +28,7 @@
 
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.png</PackageIcon>
+		<PackageIconUrl>https://raw.githubusercontent.com/sudzekai-web-os/bundle/dev/icon.png</PackageIconUrl>
 
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<IncludeSymbols>true</IncludeSymbols>
