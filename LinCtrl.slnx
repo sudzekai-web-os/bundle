@@ -1,7 +1,11 @@
 <Solution>
   <Project Path="Sudzekai.LinCtrl.Abi.Marshalling/Sudzekai.LinCtrl.Abi.Marshalling.csproj" Id="48d456b9-52b6-4abf-8d55-0873c8fd2d76" />
   <Project Path="Sudzekai.LinCtrl.Abi/Sudzekai.LinCtrl.Abi.csproj" Id="db569da1-cc19-4094-9d19-651abaf6d91c" />
+  <Project Path="Sudzekai.LinCtrl.Hosting.Domain/Sudzekai.LinCtrl.Hosting.Domain.csproj" Id="fbb442fc-8d44-4e43-a121-3e6f0233e615" />
+  <Project Path="Sudzekai.LinCtrl.Hosting/Sudzekai.LinCtrl.Hosting.csproj" Id="53755c38-d1bc-4cfd-876e-effde0a25b59" />
   <Project Path="Sudzekai.LinCtrl.Http.Abstractions/Sudzekai.LinCtrl.Http.Abstractions.csproj" Id="ccd590a0-a392-42c3-980e-7d8494938a21" />
   <Project Path="Sudzekai.LinCtrl.Http/Sudzekai.LinCtrl.Http.csproj" Id="7855c9e3-1fe7-4bb0-92d1-830c49b66262" />
+  <Project Path="Sudzekai.LinCtrl.Plugin.Abi/Sudzekai.LinCtrl.Plugin.Abi.csproj" Id="85329c0a-2a0f-4c9e-9475-552e161e6d32" />
+  <Project Path="Sudzekai.LinCtrl.Plugin/Sudzekai.LinCtrl.Plugin.csproj" Id="5de9de8a-99a9-4069-b60a-9c9b85917c85" />
   <Project Path="Sudzekai.LinCtrl.Ws.Abstractions/Sudzekai.LinCtrl.Ws.Abstractions.csproj" Id="c6c26245-a3d5-42e9-b79c-a8515bcdecda" />
 </Solution>
