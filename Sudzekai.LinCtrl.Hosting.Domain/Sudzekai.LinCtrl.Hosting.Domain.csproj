@@ -37,10 +37,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <None Update="README.md">
-	    <PackagePath>\</PackagePath>
-	    <Pack>true</Pack>
-	  </None>
+		<None Update="README.md" Pack="true" PackagePath="\" />
+		<None Include="..\icon.png" Link="icon.png" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 </Project>
