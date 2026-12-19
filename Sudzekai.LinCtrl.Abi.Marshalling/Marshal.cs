@@ -1,21 +1,17 @@
-﻿using Sudzekai.LinCtrl.Abi.Descriptors;
-using Sudzekai.LinCtrl.Abi.Marshalling.Internals.Extensions;
-using Sudzekai.LinCtrl.Abi.Marshalling.Internals.Types.Delegates;
-using Sudzekai.LinCtrl.Abi.Marshalling.Objects;
-using Sudzekai.LinCtrl.Abi.Marshalling.Types.Delegates;
-using System.Collections.Concurrent;
+﻿using Sudzekai.LinCtrl.Abi.Delegates;
+using Sudzekai.LinCtrl.Abi.Marshalling.Chains;
+using Sudzekai.LinCtrl.Abi.Marshalling.Delegates;
+using Sudzekai.LinCtrl.Abi.Marshalling.Internals.Invocation;
 
 namespace Sudzekai.LinCtrl.Abi.Marshalling
 {
-    public static partial class Marshal
+    public static class Marshal
     {
         private static class Storage<T>
             where T : unmanaged
         {
             public static MarshallingChain<T>? Instance;
         }
-
-        private static readonly ConcurrentDictionary<Guid, Delegate> _delegates = [];
 
         public static bool IsReadOnly { get; private set; }
 
@@ -53,7 +49,7 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
             ArgumentNullException.ThrowIfNull(chain.Alloc);
             ArgumentNullException.ThrowIfNull(chain.Free);
 
-            if (IsChainRegistered<T>())
+            if (Storage<T>.Instance is not null)
                 throw new InvalidOperationException($"Marshalling chain for type {typeof(T)} already registered");
 
             Storage<T>.Instance = chain;
@@ -67,29 +63,25 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
             where T : unmanaged
             => GetChain<T>().Free(source);
 
-        public static unsafe UnaryDelegateDescriptor<T> AllocDelegate<T>(
+        public static UnaryDelegateDescriptor<T> AllocDelegate<T>(
             UnaryInvocationDelegate<T> del)
             where T : unmanaged
         {
             ArgumentNullException.ThrowIfNull(del);
+            ThrowIfNotInitialized();
 
-            return AllocDelegate(
-                UnaryInvocationWrapper.Wrap(del),
-                static ptr => new UnaryDelegateDescriptor<T>((UnaryInvocationPointer)ptr),
-                static descriptor => descriptor.Id);
+            return InvocationRegistry.Alloc(del);
         }
 
-        public static unsafe BinaryDelegateDescriptor<TArg0, TArg1> AllocDelegate<TArg0, TArg1>(
+        public static BinaryDelegateDescriptor<TArg0, TArg1> AllocDelegate<TArg0, TArg1>(
             BinaryInvocationDelegate<TArg0, TArg1> del)
             where TArg0 : unmanaged
             where TArg1 : unmanaged
         {
             ArgumentNullException.ThrowIfNull(del);
+            ThrowIfNotInitialized();
 
-            return AllocDelegate(
-                BinaryInvocationWrapper.Wrap(del),
-                static ptr => new BinaryDelegateDescriptor<TArg0, TArg1>((BinaryInvocationPointer)ptr),
-                static descriptor => descriptor.Id);
+            return InvocationRegistry.Alloc(del);
         }
 
         public static void FreeDelegate<T>(UnaryDelegateDescriptor<T> del)
@@ -100,5 +92,28 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
             where TArg0 : unmanaged
             where TArg1 : unmanaged
             => FreeDelegate(del.Id);
+
+        private static MarshallingChain<T> GetChain<T>()
+            where T : unmanaged
+        {
+            ThrowIfNotInitialized();
+
+            return Storage<T>.Instance
+                ?? throw new InvalidOperationException(
+                    $"Marshalling chain for type {typeof(T)} was not registered");
+        }
+
+        private static void FreeDelegate(Guid id)
+        {
+            ThrowIfNotInitialized();
+
+            InvocationRegistry.Free(id);
+        }
+
+        private static void ThrowIfNotInitialized()
+        {
+            if (!IsInitialized)
+                throw new InvalidOperationException("Marshal was not initialized");
+        }
     }
 }

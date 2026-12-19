@@ -1,10 +1,10 @@
-﻿using Sudzekai.LinCtrl.Abi.Marshalling.Internals.Chains.Conversion;
-using Sudzekai.LinCtrl.Abi.Marshalling.Objects;
-using Sudzekai.LinCtrl.Abi.Marshalling.Types.Delegates;
+﻿using Sudzekai.LinCtrl.Abi.Marshalling.Chains;
+using Sudzekai.LinCtrl.Abi.Marshalling.Delegates;
+using Sudzekai.LinCtrl.Abi.Marshalling.Internals.Conversions;
 
 namespace Sudzekai.LinCtrl.Abi.Marshalling
 {
-    public static partial class Converter
+    public static class Converter
     {
         private static class Storage<TManaged, TUnmanaged>
             where TUnmanaged : unmanaged
@@ -19,10 +19,12 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
         }
 
         private static readonly Dictionary<Type, Func<bool>> _registeredTypes = [];
+        private static readonly Lock _initializationLock = new();
+        private static volatile bool _isInitialized;
 
         public static bool IsReadOnly { get; private set; }
-        
-        public static bool IsInitialized { get; private set; }
+
+        public static bool IsInitialized => _isInitialized;
 
         public static void MakeReadOnly()
         {
@@ -40,9 +42,16 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
 
         public static void Initialize()
         {
-            ConversionChainsDictionary.RegisterAll();
-            DeallocatorsDictionary.RegisterAll();
-            IsInitialized = true;
+            lock (_initializationLock)
+            {
+                if (IsInitialized)
+                    return;
+
+                StringViewConversion.RegisterAll();
+                StringViewDeallocators.RegisterAll();
+
+                _isInitialized = true;
+            }
         }
 
         public static void AddConversionChain<TManaged, TUnmanaged>(
@@ -70,14 +79,10 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
             ArgumentNullException.ThrowIfNull(chain.ToManaged);
             ArgumentNullException.ThrowIfNull(chain.ToUnmanaged);
 
-            if (IsChainRegistered<TManaged, TUnmanaged>())
+            if (Storage<TManaged, TUnmanaged>.Instance is not null)
                 throw new InvalidOperationException($"Conversion chain for types {typeof(TManaged)}, {typeof(TUnmanaged)} already registered");
 
-            _registeredTypes.TryAdd(
-                typeof(TUnmanaged),
-                static () => Deallocator<TUnmanaged>.Instance is not null);
-
-            Storage<TManaged, TUnmanaged>.Instance = chain;
+            RegisterConversionChain(chain);
         }
 
         public static void AddFreeDelegate<TUnmanaged>(FreeDelegate<TUnmanaged> free)
@@ -95,7 +100,7 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
                 throw new InvalidOperationException(
                     $"Deallocator for type {typeof(TUnmanaged)} already registered");
 
-            Deallocator<TUnmanaged>.Instance = free;
+            RegisterFreeDelegate(free);
         }
 
         public static TUnmanaged ToUnmanaged<TManaged, TUnmanaged>(TManaged source)
@@ -109,5 +114,46 @@ namespace Sudzekai.LinCtrl.Abi.Marshalling
         public static void Free<TUnmanaged>(TUnmanaged unmanaged)
             where TUnmanaged : unmanaged
             => GetFreeDelegate<TUnmanaged>()(unmanaged);
+
+        internal static void RegisterConversionChain<TManaged, TUnmanaged>(
+            ConversionChain<TManaged, TUnmanaged> chain)
+            where TUnmanaged : unmanaged
+        {
+            _registeredTypes.TryAdd(
+                typeof(TUnmanaged),
+                static () => Deallocator<TUnmanaged>.Instance is not null);
+
+            Storage<TManaged, TUnmanaged>.Instance = chain;
+        }
+
+        internal static void RegisterFreeDelegate<TUnmanaged>(FreeDelegate<TUnmanaged> free)
+            where TUnmanaged : unmanaged
+            => Deallocator<TUnmanaged>.Instance = free;
+
+        private static ConversionChain<TManaged, TUnmanaged> GetChain<TManaged, TUnmanaged>()
+            where TUnmanaged : unmanaged
+        {
+            ThrowIfNotInitialized();
+
+            return Storage<TManaged, TUnmanaged>.Instance
+                ?? throw new InvalidOperationException(
+                    $"Conversion chain for types {typeof(TManaged)}, {typeof(TUnmanaged)} was not registered");
+        }
+
+        private static FreeDelegate<TUnmanaged> GetFreeDelegate<TUnmanaged>()
+            where TUnmanaged : unmanaged
+        {
+            ThrowIfNotInitialized();
+
+            return Deallocator<TUnmanaged>.Instance
+                ?? throw new InvalidOperationException(
+                    $"Deallocator for type {typeof(TUnmanaged)} was not registered");
+        }
+
+        private static void ThrowIfNotInitialized()
+        {
+            if (!IsInitialized)
+                throw new InvalidOperationException("Converter was not initialized");
+        }
     }
 }
