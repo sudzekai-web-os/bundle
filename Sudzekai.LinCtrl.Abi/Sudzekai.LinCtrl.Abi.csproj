@@ -16,7 +16,6 @@
 
 		<IsPackable>true</IsPackable>
 
-
 		<Authors>Sudzekai</Authors>
 
 		<PackageTags>linctrl;abi;interop;native;aot;plugins</PackageTags>

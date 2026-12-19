@@ -15,9 +15,8 @@
 		<Description>Marshalling of ABI types for the LinCtrl infrastructure.</Description>
 
 		<IsPackable>true</IsPackable>
-		
-
-		<Authors>Sudzekai</Authors>
+        
+		<Authors>sudzekai</Authors>
 
 		<PackageTags>linctrl;abi;interop;native;aot;plugins</PackageTags>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
