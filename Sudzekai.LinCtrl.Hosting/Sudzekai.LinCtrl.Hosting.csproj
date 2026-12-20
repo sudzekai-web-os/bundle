@@ -48,8 +48,4 @@
 	  <Folder Include="Internals\Types\Enums\" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <ProjectReference Include="..\Sudzekai.LinCtrl.Hosting.Domain\Sudzekai.LinCtrl.Hosting.Domain.csproj" />
-	</ItemGroup>
-
 </Project>
