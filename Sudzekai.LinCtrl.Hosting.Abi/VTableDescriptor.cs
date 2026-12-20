@@ -1,4 +1,5 @@
 ﻿using Sudzekai.LinCtrl.Core;
+
 using System.Runtime.InteropServices;
 
 namespace Sudzekai.LinCtrl.Hosting.Abi

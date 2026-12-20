@@ -38,10 +38,11 @@
 
 	<ItemGroup>
 		<None Update="README.md" Pack="true" PackagePath="\" />
-		<None Include="..\icon.png"
-			Link="icon.png"
-			Pack="true"
-			PackagePath="\" />
+		<None Include="..\icon.png" Link="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Sudzekai.LinCtrl.Core\Sudzekai.LinCtrl.Core.csproj" />
 	</ItemGroup>
 
 </Project>
