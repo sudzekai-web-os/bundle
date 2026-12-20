@@ -12,7 +12,7 @@
 		<VersionPrefix>0.1.0</VersionPrefix>
 
 		<PackageId>Sudzekai.LinCtrl.Core</PackageId>
-		<Description>Marshalling of ABI types for the LinCtrl infrastructure.</Description>
+		<Description>Shared LinCtrl metadata, including the ABI version used by hosts and plugins.</Description>
 
 		<IsPackable>true</IsPackable>
 
@@ -38,10 +38,7 @@
 
 	<ItemGroup>
 		<None Update="README.md" Pack="true" PackagePath="\" />
-		<None Include="..\icon.png"
-			Link="icon.png"
-			Pack="true"
-			PackagePath="\" />
+		<None Include="..\icon.png" Link="icon.png" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 </Project>

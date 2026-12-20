@@ -12,7 +12,7 @@
 		<VersionPrefix>0.1.0</VersionPrefix>
 
 		<PackageId>Sudzekai.LinCtrl.Http</PackageId>
-		<Description>HTTP types for the LinCtrl infrastructure.</Description>
+		<Description>HTTP components for handling requests and responses in LinCtrl plugins.</Description>
 
 		<IsPackable>true</IsPackable>
 

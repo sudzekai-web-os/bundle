@@ -1,1 +1,2 @@
-﻿
+﻿global using unsafe PluginEntryPointDelegatePointer = 
+    delegate* unmanaged<Sudzekai.LinCtrl.Abi.Descriptor<Sudzekai.LinCtrl.Hosting.Abi.HostVTableDescriptor>, Sudzekai.LinCtrl.Abi.Descriptor<Sudzekai.LinCtrl.Plugin.Abi.PluginVTableDescriptor>, int>;

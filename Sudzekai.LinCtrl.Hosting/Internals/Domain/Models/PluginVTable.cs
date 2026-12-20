@@ -1,7 +1,11 @@
-﻿namespace Sudzekai.LinCtrl.Hosting.Internals.Domain.Models
+﻿using Sudzekai.LinCtrl.Plugin.Abi;
+
+namespace Sudzekai.LinCtrl.Hosting.Internals.Domain.Models
 {
-    public class PluginVTable
+    internal class PluginVTable
     {
-        public const uint Version = 1;
+        public uint Version { get; }
+
+        public PluginVTableDescriptor Descriptor { get; }
     }
 }

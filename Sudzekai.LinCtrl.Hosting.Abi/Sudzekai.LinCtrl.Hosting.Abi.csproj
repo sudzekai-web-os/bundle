@@ -12,7 +12,7 @@
 		<VersionPrefix>0.1.0</VersionPrefix>
 
 		<PackageId>Sudzekai.LinCtrl.Hosting.Abi</PackageId>
-		<Description>Marshalling of ABI types for the LinCtrl infrastructure.</Description>
+		<Description>ABI descriptor for the function table exposed by the LinCtrl host.</Description>
 
 		<IsPackable>true</IsPackable>
 

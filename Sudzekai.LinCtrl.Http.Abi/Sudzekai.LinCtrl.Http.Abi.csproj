@@ -12,7 +12,7 @@
 		<VersionPrefix>0.1.0</VersionPrefix>
 
 		<PackageId>Sudzekai.LinCtrl.Http.Abi</PackageId>
-		<Description>Marshalling of ABI types for the LinCtrl infrastructure.</Description>
+		<Description>ABI descriptors for LinCtrl HTTP handlers, requests, and responses.</Description>
 
 		<IsPackable>true</IsPackable>
 

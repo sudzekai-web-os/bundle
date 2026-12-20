@@ -1,5 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -12,7 +16,7 @@
 		<VersionPrefix>0.1.0</VersionPrefix>
 
 		<PackageId>Sudzekai.LinCtrl.Hosting</PackageId>
-		<Description>Marshalling of ABI types for the LinCtrl infrastructure.</Description>
+		<Description>Types for managing LinCtrl plugin manifests, lifecycle states, and loading errors.</Description>
 
 		<IsPackable>true</IsPackable>
 
@@ -43,9 +47,15 @@
 
 	<ItemGroup>
 	  <Folder Include="Extensions\" />
-	  <Folder Include="Internals\Services\Plugins\Loading\" />
 	  <Folder Include="Internals\Services\Plugins\Initialization\" />
 	  <Folder Include="Internals\Types\Enums\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Sudzekai.LinCtrl.Abi.Marshalling\Sudzekai.LinCtrl.Abi.Marshalling.csproj" />
+	  <ProjectReference Include="..\Sudzekai.LinCtrl.Core\Sudzekai.LinCtrl.Core.csproj" />
+	  <ProjectReference Include="..\Sudzekai.LinCtrl.Hosting.Abi\Sudzekai.LinCtrl.Hosting.Abi.csproj" />
+	  <ProjectReference Include="..\Sudzekai.LinCtrl.Plugin.Abi\Sudzekai.LinCtrl.Plugin.Abi.csproj" />
 	</ItemGroup>
 
 </Project>

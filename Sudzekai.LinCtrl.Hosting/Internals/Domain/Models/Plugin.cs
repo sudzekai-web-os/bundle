@@ -2,23 +2,35 @@
 
 namespace Sudzekai.LinCtrl.Hosting.Internals.Domain.Models
 {
-    public class Plugin
+    internal class Plugin
     {
-        public Guid Id { get; } = Guid.NewGuid();
-
         private readonly List<string> _errors = [];
 
         public Plugin(
-            string fullPath,
+            string dirPath,
             PluginManifest manifest)
         {
-            FullPath = fullPath;
+            DirectoryPath = dirPath;
             Manifest = manifest;
         }
 
-        public string FullPath { get; }
+        public Guid Id { get; } = Guid.NewGuid();
+
+        public string CompactId
+        {
+            get
+            {
+                var idStr = Id.ToString();
+
+                return $"{idStr[..4]}..{idStr[^4..]}";
+            }
+        }
+
+        public string DirectoryPath { get; }
 
         public PluginManifest Manifest { get; }
+
+        public nint? Handle { get; private set; }
 
         public PluginVTable? VTable { get; private set; }
 
@@ -77,6 +89,9 @@ namespace Sudzekai.LinCtrl.Hosting.Internals.Domain.Models
 
         public void Enable()
             => IsDisabled = false;
+
+        public void SetHandle(nint handle)
+            => Handle = handle;
 
         public event EventHandler<PluginLifetime>? LifetimeChanged;
 

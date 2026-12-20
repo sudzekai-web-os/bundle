@@ -1,8 +1,9 @@
 ﻿namespace Sudzekai.LinCtrl.Hosting.Internals.Domain.Models
 {
-    public record PluginManifest(
+    internal record PluginManifest(
         string Name, 
         string Version, 
         string Description,
+        string EntryPoint,
         string[] Dependencies);
 }
