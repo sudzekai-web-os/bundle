@@ -1,9 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
-using Sudzekai.LinCtrl.Hosting.Internals.Domain.Models;
 using Sudzekai.LinCtrl.Hosting.Internals.Domain.Types.Enums;
 
 namespace Sudzekai.LinCtrl.Hosting.Internals.Services.Plugins.Lifetime
 {
+    using Plugin = Domain.Models.Plugin;
+
     internal sealed class PluginLifetimeHost(
         ILogger<PluginLifetimeHost> logger)
     {
